@@ -1,0 +1,13 @@
+/* Dark Theme Palette */
+.root {
+    -fp-bg: #0F172A;
+    -fp-surface: #1E293B;
+    -fp-surface-alt: #162032;
+    -fp-row-alt: #131C31;
+    -fp-input-bg: #0B1220;
+    -fp-border: #334155;
+    -fp-text: #F1F5F9;
+    -fp-text-muted: #94A3B8;
+    -fp-hover: #293548;
+    -fp-selection: #1D4ED855;
+}

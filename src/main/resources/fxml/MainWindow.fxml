@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.filepilot.controllers.MainController"
+            fx:id="mainRoot"
+            styleClass="app-root"
+            prefWidth="1400" prefHeight="860">
+
+    <!-- TOP TOOLBAR -->
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" styleClass="top-toolbar">
+                <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-padding: 0 10 0 2;">
+                    <StackPane fx:id="logoContainer"/>
+                    <Label text="FilePilot Pro" styleClass="brand-label"/>
+                </HBox>
+
+                <Separator orientation="VERTICAL"/>
+
+                <Button fx:id="topBackBtn" onAction="#onTopBack" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Back (Alt+Left)"/></tooltip>
+                </Button>
+                <Button fx:id="topForwardBtn" onAction="#onTopForward" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Forward (Alt+Right)"/></tooltip>
+                </Button>
+                <Button fx:id="topUpBtn" onAction="#onTopUp" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Up One Level"/></tooltip>
+                </Button>
+                <Button fx:id="topRefreshBtn" onAction="#onTopRefresh" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Refresh (F5)"/></tooltip>
+                </Button>
+
+                <TextField fx:id="topAddressField" onAction="#onTopAddressEnter" styleClass="address-field"
+                           HBox.hgrow="ALWAYS" promptText="Active folder path..."/>
+
+                <Button fx:id="topSearchBtn" text="Search" onAction="#onOpenSearch" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Advanced Search (Ctrl+F)"/></tooltip>
+                </Button>
+
+                <Separator orientation="VERTICAL"/>
+
+                <Button fx:id="topNewFolderBtn" text="New Folder" onAction="#onTopNewFolder" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="New Folder (Ctrl+Shift+N)"/></tooltip>
+                </Button>
+                <Button fx:id="topCopyBtn" text="Copy" onAction="#onTopCopy" styleClass="toolbar-btn"/>
+                <Button fx:id="topCutBtn" text="Cut" onAction="#onTopCut" styleClass="toolbar-btn"/>
+                <Button fx:id="topPasteBtn" text="Paste" onAction="#onTopPaste" styleClass="toolbar-btn"/>
+                <Button fx:id="topRenameBtn" text="Rename" onAction="#onTopRename" styleClass="toolbar-btn"/>
+                <Button fx:id="topDeleteBtn" text="Delete" onAction="#onTopDelete" styleClass="toolbar-btn"/>
+
+                <Separator orientation="VERTICAL"/>
+
+                <ToggleButton fx:id="dualPaneToggle" text="Dual Pane" onAction="#onToggleDualPane" styleClass="toolbar-btn" selected="true"/>
+                <Button fx:id="swapPanesBtn" text="Swap" onAction="#onSwapPanes" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Swap Left &amp; Right Pane Positions"/></tooltip>
+                </Button>
+                <ToggleButton fx:id="syncBrowseToggle" text="Sync" onAction="#onToggleSyncBrowsing" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Synchronize Browsing Between Panes"/></tooltip>
+                </ToggleButton>
+
+                <MenuButton text="Tools" styleClass="toolbar-btn">
+                    <items>
+                        <MenuItem text="Advanced Search (Ctrl+F)" onAction="#onOpenSearch"/>
+                        <MenuItem text="Batch File Renaming" onAction="#onOpenBatchRename"/>
+                        <MenuItem text="Duplicate File Finder" onAction="#onOpenDuplicateFinder"/>
+                        <MenuItem text="Storage Usage Analyzer" onAction="#onOpenStorageAnalyzer"/>
+                        <MenuItem text="Archive Manager (ZIP / TAR / 7Z)" onAction="#onOpenArchiveManager"/>
+                        <MenuItem text="File &amp; Folder Comparison" onAction="#onOpenComparisonTool"/>
+                        <MenuItem text="Automation Rules Engine" onAction="#onOpenAutomationManager"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="Copy Selected to Other Pane" onAction="#onCopyToOtherPane"/>
+                        <MenuItem text="Move Selected to Other Pane" onAction="#onMoveToOtherPane"/>
+                        <MenuItem text="Compare Left &amp; Right Panes" onAction="#onComparePanes"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="Security Vault (AES-256)" onAction="#onOpenSecurityVault"/>
+                        <MenuItem text="Recycle Bin &amp; Recovery" onAction="#onOpenRecycleBin"/>
+                        <MenuItem text="Cloud &amp; Network Providers" onAction="#onOpenNetworkCloudDialog"/>
+                        <MenuItem text="Advanced Utilities Suite" onAction="#onOpenUtilitiesSuite"/>
+                    </items>
+                </MenuButton>
+
+                <Button fx:id="topSettingsBtn" onAction="#onOpenSettings" styleClass="toolbar-btn">
+                    <tooltip><Tooltip text="Settings"/></tooltip>
+                </Button>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- LEFT NAVIGATION PANEL -->
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="230" minWidth="180" styleClass="sidebar-pane">
+            <VBox fx:id="sidebarBox" spacing="2">
+                <padding><Insets top="6" right="6" bottom="12" left="6"/></padding>
+
+                <Label text="QUICK ACCESS" styleClass="sidebar-section-header"/>
+                <VBox fx:id="quickAccessBox" spacing="2"/>
+
+                <Label text="THIS PC &amp; DRIVES" styleClass="sidebar-section-header"/>
+                <VBox fx:id="drivesBox" spacing="2"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="4">
+                    <Label text="NETWORK &amp; CLOUD" styleClass="sidebar-section-header" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="+" onAction="#onAddNetworkShare" styleClass="toolbar-btn" style="-fx-padding: 2 6 2 6;"/>
+                </HBox>
+                <VBox fx:id="networkBox" spacing="2"/>
+
+                <Label text="FAVORITES" styleClass="sidebar-section-header"/>
+                <VBox fx:id="favoritesBox" spacing="2"/>
+
+                <Label text="RECENT LOCATIONS" styleClass="sidebar-section-header"/>
+                <VBox fx:id="recentBox" spacing="2"/>
+
+                <Label text="SYSTEM" styleClass="sidebar-section-header"/>
+                <Button fx:id="recycleBinSideBtn" text="Recycle Bin" onAction="#onOpenRecycleBin" styleClass="sidebar-item" maxWidth="Infinity"/>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <!-- CENTER DUAL-PANE FILE BROWSER -->
+    <center>
+        <SplitPane fx:id="dualSplitPane" dividerPositions="0.5">
+            <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
+        </SplitPane>
+    </center>
+
+    <!-- RIGHT DETAILS & PREVIEW PANEL -->
+    <right>
+        <VBox fx:id="rightDetailsPanel" prefWidth="320" minWidth="240" spacing="10" styleClass="details-panel">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Details &amp; Preview" style="-fx-font-weight: bold; -fx-font-size: 1.05em;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="✕" onAction="#onToggleDetailsPanel" styleClass="toolbar-btn" style="-fx-padding: 2 6 2 6;"/>
+            </HBox>
+
+            <StackPane fx:id="previewContainer" prefHeight="260" minHeight="180" styleClass="card-panel">
+                <Label text="Select a file to preview" styleClass="muted-label"/>
+            </StackPane>
+
+            <HBox fx:id="previewControlsBox" spacing="6" alignment="CENTER_LEFT"/>
+
+            <Separator/>
+
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                <GridPane fx:id="detailsGrid" hgap="10" vgap="6">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="85"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                </GridPane>
+            </ScrollPane>
+        </VBox>
+    </right>
+
+    <!-- BOTTOM STATUS BAR -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="status-bar">
+            <Label fx:id="statusItemsLabel" text="0 items"/>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="statusSelectedLabel" text="0 selected"/>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="statusLocationLabel" text="" styleClass="muted-label" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+
+            <Label fx:id="statusTaskLabel" text="Ready" styleClass="muted-label"/>
+            <ProgressBar fx:id="statusProgressBar" prefWidth="130" progress="0.0"/>
+            <Button fx:id="cancelTaskBtn" text="Cancel" onAction="#onCancelActiveTask" styleClass="toolbar-btn" visible="false"/>
+            <Button text="Activity Log" onAction="#onShowOperationLogs" styleClass="toolbar-btn" style="-fx-padding: 2 8 2 8;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

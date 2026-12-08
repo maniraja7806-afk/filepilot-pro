@@ -1,0 +1,293 @@
+/* FilePilot Pro Base Stylesheet */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    -fp-accent: #3B82F6;
+}
+
+.app-root {
+    -fx-background-color: -fp-bg;
+    -fx-text-fill: -fp-text;
+}
+
+.top-toolbar {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: transparent transparent -fp-border transparent;
+    -fx-border-width: 1;
+    -fx-padding: 6 10 6 10;
+    -fx-spacing: 6;
+}
+
+.brand-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.15em;
+    -fx-text-fill: -fp-text;
+}
+
+.toolbar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fp-text;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+}
+
+.toolbar-btn:hover {
+    -fx-background-color: -fp-hover;
+}
+
+.toolbar-btn:pressed {
+    -fx-background-color: -fp-surface-alt;
+}
+
+.primary-btn {
+    -fx-background-color: -fp-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-opacity: 0.9;
+}
+
+.danger-btn {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+
+.sidebar-pane {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: transparent -fp-border transparent transparent;
+    -fx-border-width: 1;
+}
+
+.sidebar-section-header {
+    -fx-font-size: 0.82em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fp-text-muted;
+    -fx-padding: 8 10 3 10;
+}
+
+.sidebar-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fp-text;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-radius: 6;
+    -fx-padding: 5 10 5 10;
+    -fx-cursor: hand;
+}
+
+.sidebar-item:hover {
+    -fx-background-color: -fp-hover;
+}
+
+.file-pane-container {
+    -fx-background-color: -fp-bg;
+    -fx-border-color: -fp-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.file-pane-active {
+    -fx-border-color: -fp-accent;
+    -fx-border-width: 1.5;
+}
+
+.pane-nav-bar {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: transparent transparent -fp-border transparent;
+    -fx-border-width: 1;
+    -fx-padding: 5 8 5 8;
+    -fx-spacing: 4;
+}
+
+.address-field {
+    -fx-background-color: -fp-input-bg;
+    -fx-text-fill: -fp-text;
+    -fx-border-color: -fp-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 8 5 8;
+}
+
+.address-field:focused {
+    -fx-border-color: -fp-accent;
+}
+
+.details-panel {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: transparent transparent transparent -fp-border;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+}
+
+.status-bar {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: -fp-border transparent transparent transparent;
+    -fx-border-width: 1;
+    -fx-padding: 4 12 4 12;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: -fp-surface-alt;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: -fp-surface-alt;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 4 10 4 10;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: -fp-accent transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -fp-text;
+}
+
+.table-view {
+    -fx-background-color: -fp-bg;
+    -fx-control-inner-background: -fp-bg;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -fp-surface;
+}
+
+.table-view .column-header {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: transparent -fp-border -fp-border transparent;
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fp-text-muted;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: -fp-bg;
+    -fx-text-fill: -fp-text;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -fp-row-alt;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -fp-hover;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -fp-selection;
+}
+
+.table-cell {
+    -fx-text-fill: -fp-text;
+}
+
+.grid-tile {
+    -fx-background-color: -fp-surface;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.grid-tile:hover {
+    -fx-background-color: -fp-hover;
+}
+
+.grid-tile-selected {
+    -fx-background-color: -fp-selection;
+    -fx-border-color: -fp-accent;
+    -fx-border-width: 1.5;
+}
+
+.list-view {
+    -fx-background-color: -fp-bg;
+    -fx-control-inner-background: -fp-bg;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fp-text;
+}
+
+.list-cell:selected {
+    -fx-background-color: -fp-selection;
+}
+
+.text-input, .combo-box, .choice-box, .date-picker, .spinner {
+    -fx-background-color: -fp-input-bg;
+    -fx-text-fill: -fp-text;
+    -fx-border-color: -fp-border;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.text-area, .text-area .content {
+    -fx-background-color: -fp-input-bg;
+    -fx-text-fill: -fp-text;
+}
+
+.label {
+    -fx-text-fill: -fp-text;
+}
+
+.muted-label {
+    -fx-text-fill: -fp-text-muted;
+}
+
+.card-panel {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: -fp-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+}
+
+.context-menu {
+    -fx-background-color: -fp-surface;
+    -fx-border-color: -fp-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.menu-item .label {
+    -fx-text-fill: -fp-text;
+}
+
+.menu-item:focused {
+    -fx-background-color: -fp-accent;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: white;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: -fp-border;
+    -fx-padding: 0 2 0 2;
+}
+
+.progress-bar > .track {
+    -fx-background-color: -fp-surface-alt;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -fp-accent;
+}

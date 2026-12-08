@@ -1,0 +1,14 @@
+/* Light Theme Palette */
+.root {
+    -fp-bg: #F8FAFC;
+    -fp-surface: #FFFFFF;
+    -fp-surface-alt: #F1F5F9;
+    -fp-row-alt: #F8FAFC;
+    -fp-input-bg: #FFFFFF;
+    -fx-text-fill: #0F172A;
+    -fp-border: #CBD5E1;
+    -fp-text: #0F172A;
+    -fp-text-muted: #64748B;
+    -fp-hover: #E2E8F0;
+    -fp-selection: #3B82F633;
+}

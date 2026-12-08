@@ -1,0 +1,16 @@
+# Maven build output & packaging artifacts
+target/
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+Thumbs.db
+desktop.ini
+
+# Logs & local user data
+*.log
+.filepilot-pro/

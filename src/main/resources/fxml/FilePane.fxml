@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.filepilot.controllers.FilePaneController"
+      fx:id="rootPane"
+      styleClass="file-pane-container">
+
+    <!-- Tab Bar Header -->
+    <HBox alignment="CENTER_LEFT" spacing="4" style="-fx-padding: 4 6 0 6;">
+        <TabPane fx:id="tabPane" tabClosingPolicy="ALL_TABS" HBox.hgrow="ALWAYS" prefHeight="34" maxHeight="34"/>
+        <Button fx:id="newTabBtn" text="+" onAction="#onNewTab" styleClass="toolbar-btn" tooltip="$newTabTooltip">
+            <tooltip><Tooltip fx:id="newTabTooltip" text="New Tab (Ctrl+N)"/></tooltip>
+        </Button>
+        <Button fx:id="reopenTabBtn" text="↺" onAction="#onReopenClosedTab" styleClass="toolbar-btn">
+            <tooltip><Tooltip text="Reopen Closed Tab (Ctrl+Shift+T)"/></tooltip>
+        </Button>
+    </HBox>
+
+    <!-- Pane Navigation Bar -->
+    <HBox alignment="CENTER_LEFT" styleClass="pane-nav-bar">
+        <Button fx:id="backBtn" onAction="#onBack" styleClass="toolbar-btn">
+            <tooltip><Tooltip text="Back (Alt+Left)"/></tooltip>
+        </Button>
+        <Button fx:id="forwardBtn" onAction="#onForward" styleClass="toolbar-btn">
+            <tooltip><Tooltip text="Forward (Alt+Right)"/></tooltip>
+        </Button>
+        <Button fx:id="upBtn" onAction="#onUp" styleClass="toolbar-btn">
+            <tooltip><Tooltip text="Up One Level"/></tooltip>
+        </Button>
+        <Button fx:id="refreshBtn" onAction="#onRefresh" styleClass="toolbar-btn">
+            <tooltip><Tooltip text="Refresh (F5)"/></tooltip>
+        </Button>
+
+        <TextField fx:id="addressField" onAction="#onAddressEntered" styleClass="address-field" HBox.hgrow="ALWAYS"
+                   promptText="Enter path (e.g. C:\Users\...)"/>
+
+        <TextField fx:id="filterField" prefWidth="130" styleClass="address-field" promptText="Filter items..."/>
+
+        <ComboBox fx:id="viewModeCombo" prefWidth="115"/>
+        <ComboBox fx:id="sortFieldCombo" prefWidth="95"/>
+        <ToggleButton fx:id="sortOrderBtn" text="↑" onAction="#onToggleSortOrder" styleClass="toolbar-btn">
+            <tooltip><Tooltip text="Toggle Ascending / Descending"/></tooltip>
+        </ToggleButton>
+    </HBox>
+
+    <!-- Content Stack: Details Table / List / Grid -->
+    <StackPane fx:id="contentStack" VBox.vgrow="ALWAYS">
+        <TableView fx:id="detailsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="nameCol" text="Name" prefWidth="250"/>
+                <TableColumn fx:id="typeCol" text="Type" prefWidth="130"/>
+                <TableColumn fx:id="sizeCol" text="Size" prefWidth="90"/>
+                <TableColumn fx:id="modifiedCol" text="Modified Date" prefWidth="135"/>
+                <TableColumn fx:id="createdCol" text="Created Date" prefWidth="135"/>
+                <TableColumn fx:id="tagsCol" text="Tags" prefWidth="110"/>
+            </columns>
+        </TableView>
+
+        <ListView fx:id="listView" visible="false"/>
+
+        <ScrollPane fx:id="gridScrollPane" fitToWidth="true" visible="false">
+            <FlowPane fx:id="gridFlowPane" hgap="10" vgap="10">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            </FlowPane>
+        </ScrollPane>
+
+        <Label fx:id="emptyStateLabel" text="This folder is empty" styleClass="muted-label" visible="false"/>
+    </StackPane>
+</VBox>
